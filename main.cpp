@@ -1,6 +1,52 @@
 #include <raylib.h>
 #include <raymath.h>
 
+
+
+class Player {
+	private:
+		float speed = 10.0f;	
+		float acceleration = 25.0f;
+		float deceletaion = 15.0f;
+		float sensitivity = 0.1f;
+
+		Camera3D camera = { 0 };
+		Vector3 velocity = {};
+	
+	public:
+		Player() {
+			camera.position = (Vector3){0.0f, 1.8f, 5.0f};
+			camera.target = (Vector3){0.0f, 1.8f, 0.0f};
+			camera.up = (Vector3){0.0f, 1.0f, 0.0f};
+			camera.fovy = 90.0f;
+			camera.projection = CAMERA_PERSPECTIVE;
+		};
+
+		void Update() {
+			Vector3 movement = {};
+			Vector3 rotation = {};
+
+			float distance = speed * GetFrameTime();
+			
+			if (IsKeyDown(KEY_W)) { movement.x += 1.0f; }
+			if (IsKeyDown(KEY_S)) { movement.x -= 1.0f; }
+			if (IsKeyDown(KEY_D)) { movement.y += 1.0f; }
+			if (IsKeyDown(KEY_A)) { movement.y -= 1.0f; }
+			
+			movement = Vector3Normalize(movement);
+			velocity = Vector3Scale(movement, speed);
+			movement = Vector3Scale(velocity, GetFrameTime());
+
+			UpdateCameraPro(&camera,movement,rotation,0);
+		};
+		Vector3 getVelocity() const {
+			return velocity;
+		}
+		Camera3D getCamera() const {
+			return camera;
+		}
+};
+
 class Window {
 	private:
 		const int width = 1920;
@@ -8,6 +54,8 @@ class Window {
 		const char* title = "Test game";
 	
 	public:
+		
+		bool debugVisible = false;
 
 		Window() {
 			InitWindow(width,height,title);
@@ -18,30 +66,18 @@ class Window {
 		~Window() {
 			CloseWindow();
 		}
-	
-};
 
-class Player {
-	private:
-		float speed = 1;
-		Camera3D camera = { 0 };
+		void showDebug(const Player& player) const{
+			
+			DrawFPS(10, 10);
+			Vector3 position = player.getCamera().position;
 
-	public:
-		Player() {
-			camera.position = (Vector3){0.0f, 1.8f, 5.0f};
-			camera.target = (Vector3){0.0f, 1.8f, 0.0f};
-			camera.up = (Vector3){0.0f, 1.0f, 0.0f};
-			camera.fovy = 45.0f;
-			camera.projection = CAMERA_PERSPECTIVE;
+			DrawText(TextFormat("X: %.2f Y: %.2f Z: %.2f", 
+						position.x, position.y, position.z),
+						10, 40, 20, BLACK);
+			DrawText(TextFormat("Velocity: %.2f", Vector3Length(player.getVelocity())), 10, 70, 20, BLACK);
 		};
 
-		void Update() {
-			UpdateCamera(&camera, CAMERA_FIRST_PERSON);
-		};
-
-		Camera3D getCamera() const {
-			return camera;
-		}
 };
 
 class Cube {
@@ -62,9 +98,12 @@ int main(void)
 	Window window;
 	Player player;
 	Cube testcube = Cube({0.0f, 1.0f, 0.0f}, {2.0f, 2.0f, 2.0f}, RED);
-
+		
 	while(!WindowShouldClose())
 	{
+		
+		
+
 		player.Update();
 
 		BeginDrawing();
@@ -75,9 +114,16 @@ int main(void)
 	
 		testcube.Draw();
 		
-		DrawGrid(10, 10);
+		DrawGrid(100, 100);
 		
 		EndMode3D();
+		if (IsKeyPressed(KEY_I)) {
+			window.debugVisible = !window.debugVisible;
+		};
+		if (window.debugVisible) {
+			window.showDebug(player);
+		};
+
 		EndDrawing();
 	}
 
