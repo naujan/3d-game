@@ -6,8 +6,8 @@
 class Player {
 	private:
 		float speed = 10.0f;	
-		float acceleration = 25.0f;
-		float deceletaion = 15.0f;
+		float acceleration = 50.0f;
+		float deceleration = 40.0f;
 		float sensitivity = 0.1f;
 
 		Camera3D camera = { 0 };
@@ -26,7 +26,7 @@ class Player {
 			Vector3 movement = {};
 			Vector3 rotation = {};
 
-			float distance = speed * GetFrameTime();
+			float dt = GetFrameTime();
 			
 			if (IsKeyDown(KEY_W)) { movement.x += 1.0f; }
 			if (IsKeyDown(KEY_S)) { movement.x -= 1.0f; }
@@ -34,8 +34,18 @@ class Player {
 			if (IsKeyDown(KEY_A)) { movement.y -= 1.0f; }
 			
 			movement = Vector3Normalize(movement);
-			velocity = Vector3Scale(movement, speed);
-			movement = Vector3Scale(velocity, GetFrameTime());
+
+			Vector3 target = Vector3Scale(movement, speed);
+
+			float rate = acceleration;
+
+			if (Vector3Length(movement) == 0) {
+				rate = deceleration;
+			}
+
+			velocity = Vector3MoveTowards(velocity, target, rate * dt);
+
+			movement = Vector3Scale(velocity, dt);
 
 			UpdateCameraPro(&camera,movement,rotation,0);
 		};
@@ -71,10 +81,7 @@ class Window {
 			
 			DrawFPS(10, 10);
 			Vector3 position = player.getCamera().position;
-
-			DrawText(TextFormat("X: %.2f Y: %.2f Z: %.2f", 
-						position.x, position.y, position.z),
-						10, 40, 20, BLACK);
+			DrawText(TextFormat("X: %.2f Y: %.2f Z: %.2f", position.x, position.y, position.z),10, 40, 20, BLACK);
 			DrawText(TextFormat("Velocity: %.2f", Vector3Length(player.getVelocity())), 10, 70, 20, BLACK);
 		};
 
