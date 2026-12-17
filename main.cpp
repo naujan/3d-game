@@ -6,9 +6,14 @@
 class Player {
 	private:
 		float speed = 10.0f;	
+		float sprintingSpeed = 15.0f;
+
 		float acceleration = 50.0f;
 		float deceleration = 40.0f;
 		float sensitivity = 0.1f;
+
+		bool sprinting = false;
+
 
 		Camera3D camera = { 0 };
 		Vector3 velocity = {};
@@ -27,7 +32,9 @@ class Player {
 			Vector3 rotation = {};
 
 			float dt = GetFrameTime();
-			
+
+			sprinting = (IsKeyDown(KEY_LEFT_SHIFT) && !IsKeyDown(KEY_S));
+
 			if (IsKeyDown(KEY_W)) { movement.x += 1.0f; }
 			if (IsKeyDown(KEY_S)) { movement.x -= 1.0f; }
 			if (IsKeyDown(KEY_D)) { movement.y += 1.0f; }
@@ -35,20 +42,25 @@ class Player {
 			
 			movement = Vector3Normalize(movement);
 
-			Vector3 target = Vector3Scale(movement, speed);
+			Vector3 target = Vector3Scale(movement, sprinting ? sprintingSpeed : speed);
 
 			float rate = acceleration;
 
-			if (Vector3Length(movement) == 0) {
+			if (Vector3Length(velocity) > Vector3Length(target)) {
 				rate = deceleration;
 			}
 
 			velocity = Vector3MoveTowards(velocity, target, rate * dt);
-
+			
 			movement = Vector3Scale(velocity, dt);
-
+			
+			Vector2 mouseDelta = GetMouseDelta();
+			rotation.x = mouseDelta.x * sensitivity;
+			rotation.y = mouseDelta.y * sensitivity;
+			
 			UpdateCameraPro(&camera,movement,rotation,0);
 		};
+		 
 		Vector3 getVelocity() const {
 			return velocity;
 		}
