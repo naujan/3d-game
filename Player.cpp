@@ -1,4 +1,5 @@
 #include "Player.h"
+
 #include <raymath.h>
 
 Player::Player() {
@@ -49,4 +50,6 @@ Vector3 Player::getVelocity() const {
 Camera3D Player::getCamera() const {
 	return camera;
 }
+
+		
 

@@ -4,8 +4,9 @@
 #include <raymath.h>
 
 Window::Window() {
+		SetConfigFlags(FLAG_MSAA_4X_HINT);
 		InitWindow(width,height,title);
-		SetTargetFPS(60);
+		SetTargetFPS(0);
 		DisableCursor();
 		}
 		

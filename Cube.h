@@ -1,3 +1,5 @@
+#pragma once
+
 #include <raylib.h>
 
 class Cube {
@@ -9,4 +11,5 @@ class Cube {
 		Cube(Vector3 position, Vector3 size, Color color); 
 
 		void Draw();
+		Vector3 getPosition() const;
 };
