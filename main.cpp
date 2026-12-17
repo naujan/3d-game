@@ -5,9 +5,6 @@
 #include <raylib.h>
 #include <raymath.h>
 
-
-
-
 int main(void)
 {
 	Window window;
@@ -16,8 +13,6 @@ int main(void)
 	Cube testcube2 = Cube({5.0f, 2.5f, 2.5f}, {10.0f, 5.0f, 2.0f}, LIGHTGRAY);	
 	while(!WindowShouldClose())
 	{
-		
-		
 
 		player.Update();
 
