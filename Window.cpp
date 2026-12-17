@@ -1,0 +1,24 @@
+#include "Window.h"
+#include "Player.h"
+#include <raylib.h>
+#include <raymath.h>
+
+Window::Window() {
+		InitWindow(width,height,title);
+		SetTargetFPS(60);
+		DisableCursor();
+		}
+		
+Window::~Window() {
+		CloseWindow();
+}
+
+void Window::showDebug(const Player& player) const{	
+		DrawFPS(10, 10);
+		Vector3 position = player.getCamera().position;
+		DrawText(TextFormat("X: %.2f Y: %.2f Z: %.2f", position.x, position.y, position.z),10, 40, 20, BLACK);
+		DrawText(TextFormat("Velocity: %.2f", Vector3Length(player.getVelocity())), 10, 70, 20, BLACK);
+		};
+
+
+
