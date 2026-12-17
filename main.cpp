@@ -30,7 +30,7 @@ int main(void)
 			window.debugVisible = !window.debugVisible;
 		};
 		if (window.debugVisible) {
-			window.showDebug(player);
+			window.showDebug(player, world);
 		};
 
 		EndDrawing();

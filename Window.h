@@ -1,5 +1,6 @@
 #pragma once
 
+class World;
 class Player;
 
 class Window {
@@ -16,5 +17,5 @@ class Window {
 
 		~Window();
 
-		void showDebug(const Player& player) const;
+		void showDebug(const Player& player, const World& world) const;
 };

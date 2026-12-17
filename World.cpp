@@ -8,7 +8,7 @@
 
 using namespace std;
 
-World::World(int width, int lenght) {
+World::World(int width, int lenght) : width(width), lenght(lenght) {
 		
 		
 		for (int i = 0; i < width; i++) {
@@ -26,7 +26,8 @@ void World::Draw(Player& player) {
 
 		Vector3 forward = Vector3Subtract(camera.target, camera.position);
 		forward = Vector3Normalize(forward);
-	
+		
+		renderedCubes = 0;
 		for (Cube& cube : cubes) {
 				if (Vector3DistanceSqr(camera.position, cube.getPosition()) < 400){
 						
@@ -37,9 +38,13 @@ void World::Draw(Player& player) {
 						
 						if (dot >  0) {
 								cube.Draw();
-
+								renderedCubes++;
 						};
 						
 				};
+		};
 };
+int World::getRenderedCubes() const {
+		return renderedCubes;
 };
+
