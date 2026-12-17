@@ -22,9 +22,24 @@ World::World(int width, int lenght) {
 };
 
 void World::Draw(Player& player) {
+		Camera3D camera = player.getCamera();
+
+		Vector3 forward = Vector3Subtract(camera.target, camera.position);
+		forward = Vector3Normalize(forward);
+	
 		for (Cube& cube : cubes) {
-				if (Vector3DistanceSqr(player.getCamera().position, cube.getPosition()) < 100){
-						cube.Draw();
+				if (Vector3DistanceSqr(camera.position, cube.getPosition()) < 400){
+						
+						Vector3 toCube = Vector3Subtract(cube.getPosition(), camera.position);
+						
+						toCube = Vector3Normalize(toCube);
+						float dot = Vector3DotProduct(forward, toCube);
+						
+						if (dot >  0) {
+								cube.Draw();
+
+						};
+						
 				};
 };
 };

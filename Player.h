@@ -9,7 +9,7 @@ class Player {
 
 		float acceleration = 50.0f;
 		float deceleration = 40.0f;
-		float sensitivity = 0.1f;
+		float sensitivity = 0.25f;
 
 		bool sprinting = false;
 
