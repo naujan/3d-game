@@ -1,9 +1,11 @@
 #include "Player.h"
+#include "World.h"
 
 #include <raymath.h>
 
-Player::Player() {
-			camera.position = (Vector3){0.0f, 1.8f, 5.0f};
+Player::Player(World& world) {
+			camera.position = world.center;
+			camera.position.y += 2.5f;
 			camera.target = (Vector3){0.0f, 1.8f, 0.0f};
 			camera.up = (Vector3){0.0f, 1.0f, 0.0f};
 			camera.fovy = 90.0f;
@@ -40,6 +42,27 @@ void Player::Update() {
 			Vector2 mouseDelta = GetMouseDelta();
 			rotation.x = mouseDelta.x * sensitivity;
 			rotation.y = mouseDelta.y * sensitivity;
+		
+		    float nextY = camera.position.y + verticalVelocity * dt; 
+				
+		   
+			movement.z = verticalVelocity * dt;
+
+			if (IsKeyPressed(KEY_SPACE) && grounded) {
+					grounded = false;
+					verticalVelocity += jumpForce;
+			}
+		    if (!grounded ) {
+				verticalVelocity -= gravity * dt;
+			};
+			
+		    if (nextY <= 2.5F && verticalVelocity <= 0.0f) {
+				grounded = true;
+				verticalVelocity = 0;
+				movement.z = 2.5f - camera.position.y;	
+			};
+
+
 			
 			UpdateCameraPro(&camera,movement,rotation,0);
 		};

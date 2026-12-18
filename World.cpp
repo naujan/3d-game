@@ -14,7 +14,7 @@ World::World(int width, int lenght) : width(width), lenght(lenght) {
 		for (int i = 0; i < width; i++) {
 				for (int j = 0; j < lenght; j++) {
 						cubes.emplace_back(
-						Vector3{(float)i, 0.0f, (float)j}, Vector3{2.0f, 1.0f, 2.0f}, DARKGREEN
+						Vector3{(float)i, 0.0f, (float)j}, Vector3{1.0f, 1.0f, 1.0f}, DARKGREEN
 						);
 				}
 		}

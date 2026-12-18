@@ -8,8 +8,10 @@
 int main(void)
 {
 	Window window;
-	Player player;
+	
 	World world = World(316, 316);
+	Player player = Player(world);
+
 	while(!WindowShouldClose())
 	{
 
@@ -26,6 +28,7 @@ int main(void)
 		DrawGrid(100, 100);
 		
 		EndMode3D();
+
 		if (IsKeyPressed(KEY_I)) {
 			window.debugVisible = !window.debugVisible;
 		};

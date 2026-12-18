@@ -2,7 +2,6 @@
 
 class World;
 class Player;
-
 class Window {
 	private:
 		const int width = 1920;
